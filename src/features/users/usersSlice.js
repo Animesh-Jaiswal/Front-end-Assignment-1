@@ -7,7 +7,6 @@ export const fetchUsers = createAsyncThunk('users/fetch', async (_, { rejectWith
     const res = await fetch(API)
     if (!res.ok) throw new Error('Network error')
     const data = await res.json()
-    // Give each user a stable id property (JSONPlaceholder has id already)
     return data
   } catch (e) {
     return rejectWithValue(e.message || 'Failed to fetch users')
@@ -16,7 +15,6 @@ export const fetchUsers = createAsyncThunk('users/fetch', async (_, { rejectWith
 
 export const updateUser = createAsyncThunk('users/update', async (user, { rejectWithValue }) => {
   try {
-    // Mock remote update (JSONPlaceholder accepts but won't persist)
     const res = await fetch(`${API}/${user.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
